@@ -31,6 +31,13 @@ public class PortfolioController {
         return new ResponseEntity<>(savedPortfolio, savedPortfolio.getStatusByErrors(HttpStatus.CREATED));
     }
 
+    @PutMapping("/{portfolioId}")
+    public ResponseEntity<ValidatedObject<Portfolio>> updateTestPortfolio(@RequestBody Portfolio portfolio, @PathVariable("portfolioId") Integer portfolioId) {
+        ValidatedObject<Portfolio> savedPortfolio = portfolioService.updateTestPortfolio(portfolio, portfolioId);
+        return new ResponseEntity<>(savedPortfolio, savedPortfolio.getStatusByErrors(HttpStatus.OK));
+    }
+
+
     @DeleteMapping
     @RequestMapping("/{portfolioId}")
     public ResponseEntity<Void> deleteTestPortfolio(@PathVariable("portfolioId") Integer portfolioId) {

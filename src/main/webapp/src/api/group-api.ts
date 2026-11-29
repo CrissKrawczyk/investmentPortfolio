@@ -1,9 +1,10 @@
 import { Account } from "../model/account"
-import { AddAccountRequest, AddGroupRequest, Group } from "../model/group"
+import { AddAccountRequest, AddGroupRequest, Group, GroupUpdateData } from "../model/group"
 import { investmentPortfolioApi, ValidatedObject } from "./investment-portfolio-api"
 
 export const {
   useCreateGroupMutation,
+  useUpdateGroupMutation,
   useGetGroupQuery,
   useAddAccountMutation,
   useDeleteGroupMutation,
@@ -18,6 +19,14 @@ export const {
           groupId: request.groupId,
           portfolioId: request.portfolioId
         }
+      }),
+      invalidatesTags: ["portfolio", "group"],
+    }),
+    updateGroup: build.mutation<ValidatedObject<Group>, GroupUpdateData>({
+      query: updateData => ({
+        url: `api/accountGroup/${updateData.id}`,
+        method: "PUT",
+        body: updateData.group,
       }),
       invalidatesTags: ["portfolio", "group"],
     }),

@@ -1,5 +1,8 @@
 {
-  "formTitle": "Dodaj pozycję do konta",
+  "formTitle": {
+    "create": "Dodaj pozycję do konta",
+    "edit": "Edytuj pozycję"
+  },
   "fields": {
     "name": {
       "label": "Nazwa pozycji"
@@ -17,5 +20,8 @@
       "label": "Waluta"
     }
   },
-  "confirmFormButton": "Utwórz"
+  "confirmFormButton": {
+    "create": "Utwórz pozycję",
+    "edit": "Zatwierdź zmiany pozycji"
+  }
 }

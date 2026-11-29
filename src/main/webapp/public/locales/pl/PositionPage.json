@@ -1,0 +1,10 @@
+{
+    "title": "Pozycja {{name}}",
+    "percentageValue": "Wartość procentowa konta: {{value}}%",
+    "transaction": "Transakcja z dnia {{date}}:",
+    "buy": "Dodaj zakup",
+    "sell": "Dodaj sprzedaż",
+    "deletePosition": "Usuń pozycję",
+    "deleteTransaction": "Usuń",
+    "edit": "Edytuj pozycję"
+}

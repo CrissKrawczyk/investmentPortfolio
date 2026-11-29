@@ -20,6 +20,7 @@ export const RegisterPage = () => {
     <div>
       <FromContextProvider<User>
         formIdn="RegisterPage"
+        formState="create"
         fields={[
           {
             idn: "login",

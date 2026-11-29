@@ -30,3 +30,9 @@ export interface AddAccountRequest {
   account: AccountFormData
   groupId: string
 }
+
+
+export interface GroupUpdateData {
+  group: GroupFormData
+  id: number
+}

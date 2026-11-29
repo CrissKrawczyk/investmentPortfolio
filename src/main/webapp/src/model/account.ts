@@ -1,3 +1,4 @@
+import { DictionaryElement } from "../api/investment-portfolio-api"
 import { DataType } from "../store/form-context"
 import { Position } from "./position"
 
@@ -15,8 +16,16 @@ export interface AddAccountData {
 
 export interface Account {
   id: number
-  valuePercentage: string
+  valuePercentage: number
   name: string
   groupId?: string
   positions: Position[]
+  kind: DictionaryElement
+  currency: DictionaryElement
+}
+
+
+export interface AccountUpdateData {
+  account: AccountFormData
+  id: number
 }

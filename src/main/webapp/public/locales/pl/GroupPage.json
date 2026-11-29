@@ -1,10 +1,12 @@
 {
     "title": "Grupa {{groupName}}",
+    "percentageValue": "Wartość procentowa portfela/grupy: {{value}}%",
     "accounts": "Konta w grupie:",
     "groups": "Podgrupy:",
     "addAccountButton": "Dodaj konto do grupy",
     "addGroupButton": "Dodaj podgrupę",
     "account": "Konto: ",
     "group": "Podgrupa: ",
-    "deleteGroup": "Usuń grupę"
+    "deleteGroup": "Usuń grupę",
+    "edit": "Edytuj grupę"
 }

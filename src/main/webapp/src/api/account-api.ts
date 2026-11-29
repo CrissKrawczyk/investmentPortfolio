@@ -1,9 +1,10 @@
-import { Account, AddAccountData } from "../model/account"
+import { Account, AccountUpdateData, AddAccountData } from "../model/account"
 import { AddPositionRequest } from "../model/position"
 import { investmentPortfolioApi, ValidatedObject } from "./investment-portfolio-api"
 
 export const {
   useCreateAccountMutation,
+  useUpdateAccountMutation,
   useGetAccountQuery,
   useAddPositionMutation,
   useDeleteAccountMutation
@@ -18,7 +19,15 @@ export const {
           portfolioId: request.portfolioId
         }
       }),
-      invalidatesTags: ["portfolio"],
+      invalidatesTags: ["portfolio", "group"],
+    }),
+    updateAccount: build.mutation<ValidatedObject<Account>, AccountUpdateData>({
+      query: updateData => ({
+        url: `api/account/${updateData.id}`,
+        method: "PUT",
+        body: updateData.account,
+      }),
+      invalidatesTags: ["portfolio", "group", "account"],
     }),
     getAccount: build.query<Account, number | string>({
       query: id => ({

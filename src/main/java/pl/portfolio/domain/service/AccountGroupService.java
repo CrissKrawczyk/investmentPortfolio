@@ -2,6 +2,7 @@ package pl.portfolio.domain.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import pl.portfolio.businessLogic.ObjectOwnerResolver;
 import pl.portfolio.businessLogic.validations.AccountValidations;
 import pl.portfolio.businessLogic.validations.GroupValidations;
 import pl.portfolio.businessLogic.validations.ValidatedObject;
@@ -48,28 +49,38 @@ public class AccountGroupService {
         return accountGroupRepository.getReferenceById(id);
     }
 
+    public ValidatedObject<AccountGroup> updateGroup(AccountGroup group, Integer id) {
+        AccountGroup actualGroup = getGroup(id);
+        assetOwnership(actualGroup);
+
+        actualGroup.setName(group.getName());
+        actualGroup.setValuePercentage(group.getValuePercentage());
+
+        GroupValidations groupValidations = new GroupValidations(group);
+        Map<String, String> errors = groupValidations.getGroupErrors();
+        if (!errors.isEmpty()) {
+            return new ValidatedObject<>(actualGroup, errors);
+        }
+
+        return new ValidatedObject<>(accountGroupRepository.save(actualGroup));
+    }
+
     public List<AccountGroup> getPortfolioGroups(Portfolio portfolio) {
         return accountGroupRepository.findAllByPortfolio(portfolio);
     }
 
     public void deleteGroup(Integer id) {
-        User currentUser = userService.getCurrentUser();
         AccountGroup group = getGroup(id);
-        Integer portfolioUserId = findGroupOwner(group).getId();
-        if (portfolioUserId.equals(currentUser.getId())) {
-            accountGroupRepository.delete(group);
-        } else {
-            throw new RuntimeException("Unauthorized group deletion");
-        }
+        assetOwnership(group);
+        accountGroupRepository.delete(group);
     }
 
-    private User findGroupOwner(AccountGroup accountGroup) {
-        Portfolio portfolio = accountGroup.getPortfolio();
-        if (portfolio != null) {
-            return portfolio.getOwner();
+    private void assetOwnership(AccountGroup group) {
+        User currentUser = userService.getCurrentUser();
+        Integer portfolioUserId = ObjectOwnerResolver.findAccountGroupOwner(group).getId();
+        if (!portfolioUserId.equals(currentUser.getId())) {
+            throw new RuntimeException("Unauthorized group action");
         }
-        AccountGroup parent = accountGroup.getGroup();
-        return findGroupOwner(parent);
     }
 
 }

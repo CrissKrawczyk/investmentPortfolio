@@ -1,5 +1,7 @@
 {
-  "formTitle": "Zarejestruj się",
+  "formTitle":{
+    "create": "Zarejestruj się"
+  },
   "fields": {
     "login": {
       "label": "Nazwa użytkownika",
@@ -23,5 +25,7 @@
       }
     }
   },
-  "confirmFormButton": "Zarejestruj"
+  "confirmFormButton": {
+    "create": "Zarejestruj"
+  }
 }

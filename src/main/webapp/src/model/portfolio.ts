@@ -20,3 +20,9 @@ export interface OtherPortfolio {
 export interface PortfolioFormData extends DataType {
   name: string
 }
+
+
+export interface PortfolioUpdateData {
+  portfolio: PortfolioFormData
+  id: number
+}

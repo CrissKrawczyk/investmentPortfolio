@@ -9,6 +9,7 @@ import pl.portfolio.businessLogic.validations.ValidatedObject;
 import pl.portfolio.domain.controller.dto.account.AccountRequest;
 import pl.portfolio.domain.controller.dto.account.AccountResponse;
 import pl.portfolio.domain.model.Account;
+import pl.portfolio.domain.model.AccountGroup;
 import pl.portfolio.domain.model.Portfolio;
 import pl.portfolio.domain.service.AccountKindService;
 import pl.portfolio.domain.service.AccountService;
@@ -44,8 +45,15 @@ public class AccountController {
         return new ResponseEntity<>(AccountResponse.fromAccount(account), HttpStatus.OK);
     }
 
+    @PutMapping("/{accountId}")
+    public ResponseEntity<ValidatedObject<AccountResponse>> updateAccount(@RequestBody Account account, @PathVariable("accountId") Integer accountId) {
+        ValidatedObject<Account> savedAccount = accountService.updateAccount(account, accountId);
+        AccountResponse accountResponse = AccountResponse.fromAccount(savedAccount.getObject());
+        return new ResponseEntity<>(savedAccount.forNewObject(accountResponse), savedAccount.getStatusByErrors(HttpStatus.OK));
+    }
+
     @DeleteMapping("/{accountId}")
-    public ResponseEntity<Void> deleteTestPortfolio(@PathVariable("accountId") Integer accountId) {
+    public ResponseEntity<Void> deleteAccount(@PathVariable("accountId") Integer accountId) {
         accountService.deleteAccount(accountId);
         return new ResponseEntity<>(HttpStatus.OK);
     }

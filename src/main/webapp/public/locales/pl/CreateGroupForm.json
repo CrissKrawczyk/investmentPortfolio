@@ -1,5 +1,8 @@
 {
-  "formTitle": "Dodaj grupę kont inwestycyjnych",
+  "formTitle": {
+    "create": "Dodaj grupę kont inwestycyjnych",
+    "edit": "Edytuj grupę"
+  },
   "fields": {
     "name": {
       "label": "Nazwa grupy"
@@ -11,5 +14,8 @@
       }
     }
   },
-  "confirmFormButton": "Utwórz grupę"
+  "confirmFormButton": {
+    "create": "Utwórz grupę",
+    "edit": "Zatwierdź zmiany grupy"
+  }
 }

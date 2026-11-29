@@ -23,6 +23,7 @@ export const LoginPage = () => {
   return (
     <div>
       <FromContextProvider<UserLoginData>
+        formState="create"
         formIdn="LoginPage"
         fields={[
           {

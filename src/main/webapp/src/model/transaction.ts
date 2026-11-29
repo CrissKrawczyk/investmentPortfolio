@@ -8,8 +8,9 @@ export interface TransactionFormData extends DataType {
 }
 
 export interface Transaction {
-    amount: string
-    price: string
+    id: number
+    amount: number
+    price: number
     type: string
     date: string
 }

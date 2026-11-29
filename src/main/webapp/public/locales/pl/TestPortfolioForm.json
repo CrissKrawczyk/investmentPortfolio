@@ -1,9 +1,15 @@
 {
-  "formTitle": "Dodaj portfel testowy",
+  "formTitle": {
+    "create": "Dodaj portfel testowy",
+    "edit": "Edytuj portfel testowy"
+  },
   "fields": {
     "name": {
       "label": "Nazwa portfela"
     }
   },
-  "confirmFormButton": "Utwórz portfel"
+  "confirmFormButton": {
+    "create": "Utwórz portfel",
+    "edit": "Zatwierdź nazwę"
+  }
 }

@@ -1,13 +1,17 @@
 {
-    "formTitle": "Zaloguj się",
-    "fields": {
-      "name": {
-        "label": "Nazwa użytkownika"
-      },
-      "password": {
-        "label": "Hasło"
-      }
+  "formTitle": {
+    "create": "Zaloguj się"
+  },
+  "fields": {
+    "name": {
+      "label": "Nazwa użytkownika"
     },
-    "confirmFormButton": "Zaloguj",
-    "registerButton": "Zarejestruj się"
-  }
+    "password": {
+      "label": "Hasło"
+    }
+  },
+  "confirmFormButton": {
+    "create": "Zaloguj"
+  },
+  "registerButton": "Zarejestruj się"
+}

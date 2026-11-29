@@ -2,6 +2,8 @@ import { useTranslation } from "react-i18next"
 import { useNavigate, useParams } from "react-router"
 import { useDeleteGroupMutation, useGetGroupQuery } from "../api/group-api"
 import { DeleteButton } from "../atoms/DeleteButton"
+import { GroupForm } from "../forms/GroupForm"
+import { useState } from "react"
 
 export const GroupPage = () => {
   const { groupId, portfolioId } = useParams()
@@ -9,6 +11,8 @@ export const GroupPage = () => {
   const { t } = useTranslation("GroupPage")
   const navigate = useNavigate()
   const [deleteGroup] = useDeleteGroupMutation()
+
+  const [editMode, setEditMode] = useState(false)
 
   const moveToAccountCreation = () => {
     navigate(`accountCreate`)
@@ -39,10 +43,19 @@ export const GroupPage = () => {
 
   const accounts = group.accounts
   const groups = group.groups
+  const valuePercentage = group.valuePercentage
+
+  const groupElement = editMode ?
+    <GroupForm formState="edit" group={group} onConfirm={() => setEditMode(false)} /> :
+    <>
+      {valuePercentage && <h3>{t("percentageValue", { value: valuePercentage })}</h3>}
+      <button onClick={() => setEditMode(true)}>{t("edit")}</button>
+    </>
 
   return (
     <div>
       <h1>{t("title", { groupName: group.name })}</h1>
+      {groupElement}
       <div>{t("accounts")}</div>
       {accounts.map(account => (
         <div onClick={() => moveToAccount(account.id)} key={`group-account-${account.id}`}>

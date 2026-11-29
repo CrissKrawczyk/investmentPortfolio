@@ -1,24 +1,23 @@
 import { useTranslation } from "react-i18next";
 import { Position } from "../../model/position"
-import { AddTransactionForm } from "../../forms/AddTransactionForm";
-import { useState } from "react";
-import { TransactionType } from "../../model/transaction";
+import { NewTransactionPanel } from "../NewTransactionPanel/NewTransactionPanel";
+import { useNavigate } from "react-router";
 
 interface PositionElementProps {
     position: Position;
 }
 
 export const PositionElement = (props: PositionElementProps) => {
-    const { id, name } = props.position
+    const { name, id } = props.position
     const { t } = useTranslation("AccountPage")
-    const [formState, setFormState] = useState<TransactionType>()
+    const navigate = useNavigate()
 
+    const moveToPosition = (id: number) => {
+        navigate(`position/${id}`)
+    }
 
     return <div>
-        {t("position")}
-        {name}
-        <button disabled={formState !== undefined} onClick={() => setFormState('Purchase')}>{t('buy')}</button>
-        <button disabled={formState !== undefined} onClick={() => setFormState('Sale')}>{t('sell')}</button>
-        {formState && <AddTransactionForm positionId={id} onClose={() => setFormState(undefined)} type={formState} />}
+        <span onClick={() => moveToPosition(id)}>{t("position")}{name}</span>
+        <NewTransactionPanel position={props.position} />
     </div>
 }

@@ -2,6 +2,8 @@ import { useTranslation } from "react-i18next"
 import { useNavigate, useParams } from "react-router"
 import { useDeleteTestPortfolioMutation, useGetPortfolioDataQuery } from "../api/investment-portfolio-api"
 import { DeleteButton } from "../atoms/DeleteButton"
+import { useState } from "react"
+import { PortfolioForm } from "../forms/PortfolioForm"
 
 export const PortfolioPage = () => {
   const { portfolioId } = useParams()
@@ -10,10 +12,11 @@ export const PortfolioPage = () => {
   const navigate = useNavigate()
   const [deletePortfolio] = useDeleteTestPortfolioMutation()
 
+  const [editMode, setEditMode] = useState(false)
+
   if (!data) {
     return
   }
-
 
   const portfolio = data.portfolio
   const accounts = portfolio.accounts
@@ -58,9 +61,14 @@ export const PortfolioPage = () => {
     }
   }
 
+  const editElement = editMode ?
+    <PortfolioForm formState="edit" portfolio={portfolio} onConfirm={() => setEditMode(false)} /> :
+    isTestPortfolio && <button onClick={() => setEditMode(true)}>{t("edit")}</button>
+
   return (
     <div>
       <div>{portfolioInfo}</div>
+      {editElement}
       {accounts.map(account => (
         <div onClick={() => moveToAccount(account.id)} key={`account-${account.name}`}>
           {t("account")}

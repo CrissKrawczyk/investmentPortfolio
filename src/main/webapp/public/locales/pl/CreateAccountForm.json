@@ -1,5 +1,8 @@
 {
-  "formTitle": "Dodaj konto inwestycyjne",
+  "formTitle": {
+    "create": "Dodaj konto inwestycyjne",
+    "edit": "Edytuj konto"
+  },
   "fields": {
     "name": {
       "label": "Nazwa konta"
@@ -17,5 +20,8 @@
       "label": "Waluta"
     }
   },
-  "confirmFormButton": "Utwórz"
+  "confirmFormButton": {
+    "create": "Utwórz konto",
+    "edit": "Zatwierdź zmiany konta"
+  }
 }

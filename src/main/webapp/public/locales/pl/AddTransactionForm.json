@@ -1,5 +1,7 @@
 {
-  "formTitle": "Dodaj transakcję",
+  "formTitle": {
+    "create": "Dodaj transakcję"
+  },
   "fields": {
     "amount": {
       "label": "Ilość"
@@ -11,6 +13,8 @@
       "label": "Data"
     }
   },
-  "confirmFormButton": "Dodaj",
+  "confirmFormButton": {
+    "create": "Dodaj"
+  },
   "cancelFormButton": "Anuluj"
 }

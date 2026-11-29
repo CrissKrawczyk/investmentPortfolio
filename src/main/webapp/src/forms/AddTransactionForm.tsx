@@ -26,6 +26,7 @@ export const AddTransactionForm = (props: AddTransactionFormProps) => {
   return (
     <div>
       <FromContextProvider<TransactionFormData>
+        formState="create"
         formIdn="AddTransactionForm"
         fields={[
           {

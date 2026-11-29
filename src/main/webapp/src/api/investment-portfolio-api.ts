@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react"
-import { OtherPortfolio, Portfolio, PortfolioFormData } from "../model/portfolio"
+import { OtherPortfolio, Portfolio, PortfolioFormData, PortfolioUpdateData } from "../model/portfolio"
 import { User, UserLoginData, UserLoginResponse } from "../model/user"
 import { ElementType, PaymentTreeData } from "../components/fields/PaymentTreeField/PaymentTreeField"
 import { PaymentCalculationData } from "../forms/PaymentCalculationPage"
@@ -27,10 +27,10 @@ interface GetPortfolioResponse {
 }
 
 export interface GetDictionaryListResponse {
-  list: GetDictionaryListResponseElement[]
+  list: DictionaryElement[]
 }
 
-export interface GetDictionaryListResponseElement {
+export interface DictionaryElement {
   caption: string
   id: string
 }
@@ -38,7 +38,7 @@ export interface GetDictionaryListResponseElement {
 export const investmentPortfolioApi = createApi({
   reducerPath: "pokemonApi",
   baseQuery: fetchBaseQuery({ baseUrl: "http://localhost:8080/" }),
-  tagTypes: ["portfolio", "group", "account"],
+  tagTypes: ["portfolio", "group", "account", "position", "transaction"],
   endpoints: build => ({
     login: build.mutation<UserLoginResponse, UserLoginData>({
       query: user => ({
@@ -54,10 +54,18 @@ export const investmentPortfolioApi = createApi({
       }),
     }),
     createTestPortfolio: build.mutation<ValidatedObject<Portfolio>, PortfolioFormData>({
-      query: user => ({
+      query: portfolio => ({
         url: `api/portfolio`,
         method: "POST",
-        body: user,
+        body: portfolio,
+      }),
+      invalidatesTags: ["portfolio"],
+    }),
+    updateTestPortfolio: build.mutation<ValidatedObject<Portfolio>, PortfolioUpdateData>({
+      query: updateData => ({
+        url: `api/portfolio/${updateData.id}`,
+        method: "PUT",
+        body: updateData.portfolio,
       }),
       invalidatesTags: ["portfolio"],
     }),
@@ -105,6 +113,7 @@ export const {
   useLoginMutation,
   useRegisterMutation,
   useCreateTestPortfolioMutation,
+  useUpdateTestPortfolioMutation,
   useDeleteTestPortfolioMutation,
   useGetPortfolioDataQuery,
   useGetDataToComputeDistributionQuery,

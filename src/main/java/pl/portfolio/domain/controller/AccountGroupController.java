@@ -11,6 +11,7 @@ import pl.portfolio.domain.controller.dto.account.AccountResponse;
 import pl.portfolio.domain.controller.dto.group.GroupResponse;
 import pl.portfolio.domain.model.Account;
 import pl.portfolio.domain.model.AccountGroup;
+import pl.portfolio.domain.model.Position;
 import pl.portfolio.domain.service.AccountGroupService;
 import pl.portfolio.domain.service.AccountKindService;
 import pl.portfolio.domain.service.AccountService;
@@ -57,8 +58,15 @@ public class AccountGroupController {
         return new ResponseEntity<>(GroupResponse.forGroup(group), HttpStatus.ACCEPTED);
     }
 
+    @PutMapping("/{groupId}")
+    public ResponseEntity<ValidatedObject<GroupResponse>> updateGroup(@RequestBody AccountGroup group, @PathVariable("groupId") Integer groupId) {
+        ValidatedObject<AccountGroup> savedGroup = accountGroupService.updateGroup(group, groupId);
+        GroupResponse groupResponse = GroupResponse.forGroup(savedGroup.getObject());
+        return new ResponseEntity<>(savedGroup.forNewObject(groupResponse), savedGroup.getStatusByErrors(HttpStatus.OK));
+    }
+
     @DeleteMapping("{groupId}")
-    public ResponseEntity<Void> deleteTestPortfolio(@PathVariable("groupId") Integer groupId) {
+    public ResponseEntity<Void> deleteGroup(@PathVariable("groupId") Integer groupId) {
         accountGroupService.deleteGroup(groupId);
         return new ResponseEntity<>(HttpStatus.OK);
     }

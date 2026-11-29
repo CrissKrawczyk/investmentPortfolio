@@ -14,6 +14,7 @@ export interface FormFieldProps<P> {
   type: FieldType
   required?: boolean
   params: P
+  readOnly?: boolean
 }
 
 export type DataType = Record<string, string | undefined>
@@ -31,6 +32,8 @@ const FromContext = createContext<FormContextData<any>>(
   {} as FormContextData<any>,
 )
 
+export type FormState = "create" | "edit"
+
 interface FromContextProviderProps<
   T extends DataType,
 > extends PropsWithChildren {
@@ -38,6 +41,8 @@ interface FromContextProviderProps<
   confirmHandler: (data: T) => Promise<Errors | undefined>
   cancelHandler?: () => void
   formIdn: string
+  object?: T
+  formState: FormState
 }
 
 interface Errors {
@@ -49,8 +54,10 @@ export const FromContextProvider = <T extends DataType>({
   confirmHandler,
   cancelHandler,
   formIdn,
+  object,
+  formState
 }: FromContextProviderProps<T>) => {
-  const [data, setData] = useState<T>({} as T)
+  const [data, setData] = useState<T>(object ?? {} as T)
   const [errors, setErrors] = useState<Errors>({})
   const { t } = useTranslation(formIdn)
 
@@ -99,13 +106,13 @@ export const FromContextProvider = <T extends DataType>({
     <FromContext.Provider
       value={{ data, setValue, getValue, setError, getError, formIdn }}
     >
-      <h2>{t("formTitle")}</h2>
+      <h2>{t("formTitle." + formState)}</h2>
       {fields.map(f => (
         <Field {...f} />
       ))}
       {
         <button onClick={onConfirm}>
-          {t("confirmFormButton")}
+          {t("confirmFormButton." + formState)}
         </button>
       }
       {cancelHandler &&

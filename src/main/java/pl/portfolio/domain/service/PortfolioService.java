@@ -36,6 +36,19 @@ public class PortfolioService {
         return new ValidatedObject<>(portfolio);
     }
 
+    public ValidatedObject<Portfolio> updateTestPortfolio(Portfolio portfolio, Integer portfolioId) {
+        User currentUser = userService.getCurrentUser();
+        Portfolio actualPortfolio = getPortfolio(portfolioId);
+        Integer portfolioUserId = actualPortfolio.getOwner().getId();
+        if (actualPortfolio.getTestPortfolio() && portfolioUserId.equals(currentUser.getId())) {
+            actualPortfolio.setName(portfolio.getName());
+            actualPortfolio = portfolioRepository.save(actualPortfolio);
+        } else {
+            throw new RuntimeException("Unauthorized profile edit");
+        }
+        return new ValidatedObject<>(actualPortfolio);
+    }
+
     public void deleteTestPortfolio(Integer id) {
         User currentUser = userService.getCurrentUser();
         Portfolio portfolio = getPortfolio(id);
