@@ -55,9 +55,10 @@ export const PortfolioPage = () => {
   }
 
   const deletePortfolioHandler = async () => {
+    const mainPortfolioId = otherPortfolios.find(p => !p.testPortfolio)?.id
     const result = await deletePortfolio(portfolio.id)
     if (result.data !== undefined) {
-      navigate("/")
+      navigate("/portfolio/" + mainPortfolioId)
     }
   }
 

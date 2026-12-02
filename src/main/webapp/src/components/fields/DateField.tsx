@@ -17,6 +17,7 @@ export const DateField = (props: DateFieldProps) => {
         onChange={v => setValue(v?.toString() ?? "")}
         format="DD-MM-YYYY"
         error={false}
+        readOnly={props.readOnly}
       />
     </LocalizationProvider>
   )

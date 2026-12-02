@@ -6,7 +6,7 @@ export interface NumericFieldParams {
 }
 
 const getNumericValue = (value: string, decimalDigits: number) => {
-  value = value.replace(/[^1-9,.]*/g, "")
+  value = value.replace(/[^0-9,.]*/g, "")
     .replace(/,/g, ".")
   if (decimalDigits <= 0) {
     return value.replace(/\./g, "")
@@ -42,6 +42,7 @@ export const NumericField = (props: NumericFieldProps) => {
     <FieldBase
       value={value.replace("\.", ",")}
       onChange={v => valueChangeHandler(v.currentTarget.value)}
+      contentEditable={!props.readOnly}
     />
   )
 }

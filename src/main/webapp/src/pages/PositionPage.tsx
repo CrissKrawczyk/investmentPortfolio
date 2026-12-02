@@ -6,6 +6,7 @@ import { TransactionElement } from "../molecules/TransactionElement/TransactionE
 import { NewTransactionPanel } from "../molecules/NewTransactionPanel/NewTransactionPanel"
 import { PositionForm } from "../forms/PositionForm"
 import { useState } from "react"
+import { GoBackButton } from "../atoms/GoBackButton"
 
 export const PositionPage = () => {
   const { positionId } = useParams()
@@ -48,6 +49,7 @@ export const PositionPage = () => {
       ))}
       <NewTransactionPanel position={position} />
       <DeleteButton deleteHandler={deletePositionHandler} label={t("deletePosition")} />
+      <GoBackButton />
     </div>
   )
 }

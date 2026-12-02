@@ -1,5 +1,6 @@
 {
   "fields": {
     "required": "Pole jest wymagane"
-  }
+  },
+  "goBackButton": "Wróć"
 }

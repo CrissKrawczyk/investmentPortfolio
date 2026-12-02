@@ -24,6 +24,7 @@ export interface Group {
   accounts: Account[]
   groups: Group[]
   id: number
+  parentGroupId?: number
 }
 
 export interface AddAccountRequest {

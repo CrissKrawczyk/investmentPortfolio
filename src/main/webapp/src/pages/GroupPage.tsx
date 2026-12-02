@@ -4,6 +4,7 @@ import { useDeleteGroupMutation, useGetGroupQuery } from "../api/group-api"
 import { DeleteButton } from "../atoms/DeleteButton"
 import { GroupForm } from "../forms/GroupForm"
 import { useState } from "react"
+import { GoBackButton } from "../atoms/GoBackButton"
 
 export const GroupPage = () => {
   const { groupId, portfolioId } = useParams()
@@ -73,6 +74,7 @@ export const GroupPage = () => {
       <button onClick={moveToAccountCreation}>{t("addAccountButton")}</button>
       <button onClick={moveToGroupCreation}>{t("addGroupButton")}</button>
       <DeleteButton deleteHandler={deleteGroupHandler} label={t("deleteGroup")} />
+      <GoBackButton groupId={group.parentGroupId} />
     </div>
   )
 }

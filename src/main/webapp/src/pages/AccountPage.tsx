@@ -5,6 +5,7 @@ import { PositionElement } from "../molecules/PositionElement/PositionElement"
 import { DeleteButton } from "../atoms/DeleteButton"
 import { AccountForm } from "../forms/AccountForm"
 import { useState } from "react"
+import { GoBackButton } from "../atoms/GoBackButton"
 
 export const AccountPage = () => {
   const { accountId } = useParams()
@@ -51,6 +52,7 @@ export const AccountPage = () => {
       ))}
       <button onClick={moveToPositionCreation}>{t("addPositionButton")}</button>
       <DeleteButton deleteHandler={deleteAccountHandler} label={t("deleteAccount")} />
+      <GoBackButton />
     </div>
   )
 }

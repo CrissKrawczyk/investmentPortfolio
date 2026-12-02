@@ -10,6 +10,7 @@ export const TextField = (props: TextProps) => {
     <FieldBase
       value={value}
       onChange={v => setValue(v.currentTarget.value)}
+      contentEditable={!props.readOnly}
     />
   )
 }

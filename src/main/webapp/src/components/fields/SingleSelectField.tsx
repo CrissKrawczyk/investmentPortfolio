@@ -19,6 +19,7 @@ export const SingleSelectField = (props: SingleSelectFieldProps) => {
   return (
     <Select
       value={value}
+      readOnly={props.readOnly}
       onChange={v => valueChangeHandler(v.target.value)}
     >
       {data?.list.map(object => <MenuItem value={object.id}>{object.caption}</MenuItem>)}

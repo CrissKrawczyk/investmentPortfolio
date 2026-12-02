@@ -34,12 +34,10 @@ export const Field = (props: FormFieldProps<any>) => {
       break
   }
 
-  const fieldContent = props.readOnly ? value : field
-
   return (
     <div>
       <h3>{t(`fields.${props.idn}.label`)}</h3>
-      {fieldContent}
+      {field}
       <FieldError fieldIdn={idn} formIdn={formIdn} error={error} />
     </div>
   )
