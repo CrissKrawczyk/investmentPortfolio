@@ -1,8 +1,7 @@
 package pl.portfolio.domain.controller.dto;
 
-import org.springframework.context.MessageSource;
-import org.springframework.context.i18n.LocaleContextHolder;
 import pl.portfolio.domain.model.DictionaryObject;
+import pl.portfolio.transaltions.TranslationGetter;
 
 public record DictionaryListResponseElement(String caption, String id) {
 
@@ -12,9 +11,9 @@ public record DictionaryListResponseElement(String caption, String id) {
         return new DictionaryListResponseElement(caption, id);
     }
 
-    public static DictionaryListResponseElement enumToListElement(Enum object, String enumName, MessageSource messageSource) {
+    public static DictionaryListResponseElement enumToListElement(Enum object, String enumName) {
         String enumNameCode = enumName + "Enum." + object.name() + ".label";
-        String caption = messageSource.getMessage(enumNameCode, null, LocaleContextHolder.getLocale());
+        String caption = TranslationGetter.get(enumNameCode);
         String id = object.name();
         return new DictionaryListResponseElement(caption, id);
     }

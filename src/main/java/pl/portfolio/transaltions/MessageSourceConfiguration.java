@@ -1,4 +1,4 @@
-package pl.portfolio;
+package pl.portfolio.transaltions;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -11,7 +11,8 @@ public class MessageSourceConfiguration {
     public ResourceBundleMessageSource messageSource() {
         ResourceBundleMessageSource source = new ResourceBundleMessageSource();
         source.setBasenames(
-                "i18n/PositionKindEnum"
+                "i18n/PositionKindEnum",
+                "i18n/AccountKind"
         );
         source.setDefaultEncoding("UTF-8");
         source.setUseCodeAsDefaultMessage(true);

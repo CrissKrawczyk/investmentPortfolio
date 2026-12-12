@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import pl.portfolio.transaltions.TranslationGetter;
 
 import java.util.List;
 
@@ -19,7 +20,7 @@ public class AccountKind implements DictionaryObject {
     private Integer id;
 
     @Column
-    private String name;
+    private String idn;
 
     @JoinColumn
     @OneToMany
@@ -27,7 +28,7 @@ public class AccountKind implements DictionaryObject {
 
     @Override
     public String getCaption() {
-        return name;
+        return TranslationGetter.get("accountKind." + getIdn() + ".label");
     }
 
     @Override

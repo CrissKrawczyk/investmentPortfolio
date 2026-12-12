@@ -1,6 +1,5 @@
 package pl.portfolio.domain.controller.dto;
 
-import org.springframework.context.MessageSource;
 import pl.portfolio.domain.model.DictionaryObject;
 
 import java.util.List;
@@ -15,10 +14,10 @@ public record DictionaryListResponse(List<DictionaryListResponseElement> list) {
         return new  DictionaryListResponse(elements);
     }
 
-    public static DictionaryListResponse forEnums(List<Enum> objects, String enumName, MessageSource messageSource) {
+    public static DictionaryListResponse forEnums(List<Enum> objects, String enumName) {
         List<DictionaryListResponseElement> elements = objects
                 .stream()
-                .map(e -> DictionaryListResponseElement.enumToListElement(e,enumName, messageSource))
+                .map(e -> DictionaryListResponseElement.enumToListElement(e,enumName))
                 .toList();
         return new  DictionaryListResponse(elements);
     }

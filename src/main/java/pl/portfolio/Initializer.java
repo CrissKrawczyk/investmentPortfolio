@@ -59,13 +59,13 @@ public class Initializer implements CommandLineRunner {
 
     private void initializeKinds() {
         AccountKind IKE = new AccountKind();
-        IKE.setName("IKE");
+        IKE.setIdn("IKE");
         this.accountKindRepository.save(IKE);
         AccountKind IKZE = new AccountKind();
-        IKZE.setName("IKZE");
+        IKZE.setIdn("IKZE");
         this.accountKindRepository.save(IKZE);
         AccountKind standard = new AccountKind();
-        standard.setName("standard");
+        standard.setIdn("standard");
         this.accountKindRepository.save(standard);
     }
 }

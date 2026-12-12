@@ -1,6 +1,5 @@
 package pl.portfolio.domain.controller.dto.position;
 
-import org.springframework.context.MessageSource;
 import pl.portfolio.domain.controller.dto.DictionaryListResponseElement;
 import pl.portfolio.domain.model.Position;
 import pl.portfolio.domain.model.Transaction;
@@ -17,7 +16,7 @@ public record PositionResponse(
         DictionaryListResponseElement currency
 ) {
 
-    static public PositionResponse fromPosition(Position position, MessageSource messageSource) {
+    static public PositionResponse fromPosition(Position position) {
         List<Transaction> transactions = position.getTransactions();
         if (transactions == null) {
             transactions = new ArrayList<>();
@@ -31,7 +30,7 @@ public record PositionResponse(
                 position.getId(),
                 transactionsInPosition,
                 position.getValuePercentage(),
-                DictionaryListResponseElement.enumToListElement(position.getKind(), "positionKind", messageSource),
+                DictionaryListResponseElement.enumToListElement(position.getKind(), "positionKind"),
                 DictionaryListResponseElement.objectToListElement(position.getCurrency())
         );
     }

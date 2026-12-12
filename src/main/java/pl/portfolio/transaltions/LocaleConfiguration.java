@@ -1,4 +1,4 @@
-package pl.portfolio;
+package pl.portfolio.transaltions;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

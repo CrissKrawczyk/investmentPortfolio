@@ -5,10 +5,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
-import pl.portfolio.MessageSourceConfiguration;
 import pl.portfolio.businessLogic.validations.ValidatedObject;
 import pl.portfolio.domain.controller.dto.Transaction.TransactionResponse;
-import pl.portfolio.domain.controller.dto.account.AccountResponse;
 import pl.portfolio.domain.controller.dto.position.PositionRequest;
 import pl.portfolio.domain.controller.dto.position.PositionResponse;
 import pl.portfolio.domain.model.*;
@@ -33,21 +31,18 @@ public class PositionController {
     @Autowired
     TransactionService transactionService;
 
-    @Autowired
-    MessageSourceConfiguration messageSourceConfiguration;
-
     @PostMapping("/{accountId}/addPosition")
     public ResponseEntity<ValidatedObject<PositionResponse>> createPosition(@RequestBody PositionRequest position, @PathVariable Integer accountId) {
         position.setAccountId(accountId);
         ValidatedObject<Position> savedPosition = positionService.createPosition(position.toPosition(currencyService, accountService));
-        PositionResponse positionResponse = PositionResponse.fromPosition(savedPosition.getObject(), messageSourceConfiguration.messageSource());
+        PositionResponse positionResponse = PositionResponse.fromPosition(savedPosition.getObject());
         return new ResponseEntity<>(savedPosition.forNewObject(positionResponse), savedPosition.getStatusByErrors(HttpStatus.CREATED));
     }
 
     @GetMapping("/{positionId}")
     public ResponseEntity<PositionResponse> getPosition(@PathVariable("positionId") Integer id) {
         Position position = positionService.getPosition(id);
-        return new ResponseEntity<>(PositionResponse.fromPosition(position, messageSourceConfiguration.messageSource()), HttpStatus.OK);
+        return new ResponseEntity<>(PositionResponse.fromPosition(position), HttpStatus.OK);
     }
 
     @PostMapping("/{positionId}/buy")
@@ -73,7 +68,7 @@ public class PositionController {
     @PutMapping("/{positionId}")
     public ResponseEntity<ValidatedObject<PositionResponse>> updatePosition(@RequestBody Position position, @PathVariable("positionId") Integer positionId) {
         ValidatedObject<Position> savedPosition = positionService.updatePosition(position, positionId);
-        PositionResponse positionResponse = PositionResponse.fromPosition(savedPosition.getObject(), messageSourceConfiguration.messageSource());
+        PositionResponse positionResponse = PositionResponse.fromPosition(savedPosition.getObject());
         return new ResponseEntity<>(savedPosition.forNewObject(positionResponse), savedPosition.getStatusByErrors(HttpStatus.OK));
     }
 
