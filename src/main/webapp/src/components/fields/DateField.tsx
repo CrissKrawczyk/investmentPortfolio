@@ -4,7 +4,7 @@ import dayjs from 'dayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 
-export interface DateFieldProps extends FieldProps<undefined> { }
+export interface DateFieldProps extends FieldProps<undefined, string> { }
 
 export const DateField = (props: DateFieldProps) => {
   const { setValue, value } = props
@@ -13,7 +13,7 @@ export const DateField = (props: DateFieldProps) => {
 
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <FieldBase
-        value={dayjs(value)}
+        value={dayjs(value.toString())}
         onChange={v => setValue(v?.toString() ?? "")}
         format="DD-MM-YYYY"
         error={false}

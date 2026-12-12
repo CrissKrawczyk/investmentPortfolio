@@ -6,7 +6,7 @@ export interface SingleSelectFieldParams {
   dictIdn: string
 }
 
-export interface SingleSelectFieldProps extends FieldProps<SingleSelectFieldParams> { }
+export interface SingleSelectFieldProps extends FieldProps<SingleSelectFieldParams, string> { }
 
 export const SingleSelectField = (props: SingleSelectFieldProps) => {
   const { setValue, value, params } = props
@@ -20,7 +20,7 @@ export const SingleSelectField = (props: SingleSelectFieldProps) => {
     <Select
       value={value}
       readOnly={props.readOnly}
-      onChange={v => valueChangeHandler(v.target.value)}
+      onChange={v => valueChangeHandler(v.target.value.toString())}
     >
       {data?.list.map(object => <MenuItem value={object.id}>{object.caption}</MenuItem>)}
     </Select>

@@ -27,7 +27,7 @@ const getNumericValue = (value: string, decimalDigits: number) => {
   return value
 }
 
-export interface NumericFieldProps extends FieldProps<NumericFieldParams | undefined> { }
+export interface NumericFieldProps extends FieldProps<NumericFieldParams | undefined, number> { }
 
 export const NumericField = (props: NumericFieldProps) => {
   const { setValue, value, params } = props
@@ -35,12 +35,12 @@ export const NumericField = (props: NumericFieldProps) => {
 
   const valueChangeHandler = (value: string) => {
     value = getNumericValue(value, decimalDigits)
-    setValue(value)
+    setValue(Number.parseFloat(value))
   }
 
   return (
     <FieldBase
-      value={value.replace("\.", ",")}
+      value={value.toString().replace("\.", ",")}
       onChange={v => valueChangeHandler(v.currentTarget.value)}
       contentEditable={!props.readOnly}
     />

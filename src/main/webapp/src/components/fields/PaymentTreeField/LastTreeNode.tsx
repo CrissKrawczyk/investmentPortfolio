@@ -1,4 +1,4 @@
-import { TextField } from "../TextField";
+import { NumericField } from "../NumericField";
 import { PaymentTreeData } from "./PaymentTreeField";
 
 interface LastTreeNodeProps {
@@ -11,7 +11,7 @@ export const LastTreeNode = (props: LastTreeNodeProps) => {
     const setValue = props.setValue
 
     return <div>
-        <TextField idn={`${type}-${id}`} value={value.toString()} type="text" params={undefined}
-            setValue={(v) => setValue({ ...props.item, value: Number.parseInt(v) })} />
+        <NumericField idn={`${type}-${id}`} value={value} type="text" params={undefined}
+            setValue={(v) => setValue({ ...props.item, value: v })} />
     </div>
 }

@@ -2,11 +2,11 @@ import { PropsWithChildren, createContext, useContext, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Field } from "../components/fields/Fields"
 
-export type FieldType = "text" | "password" | "numeric" | "singleSelect" | "date"
+export type FieldType = "text" | "password" | "numeric" | "singleSelect" | "date" | "boolean"
 
-export interface FieldProps<P> extends FormFieldProps<P> {
-  setValue: (value: string) => void
-  value: string
+export interface FieldProps<P, T> extends FormFieldProps<P> {
+  setValue: (value: T) => void
+  value: T
 }
 
 export interface FormFieldProps<P> {
@@ -17,13 +17,13 @@ export interface FormFieldProps<P> {
   readOnly?: boolean
 }
 
-export type DataType = Record<string, string | undefined>
+export type DataType = Record<string, any>
 
 interface FormContextData<T extends DataType> {
   data: T
   formIdn: string
-  setValue: (key: string, value: string) => void
-  getValue: (key: string) => string
+  setValue: (key: string, value: any) => void
+  getValue: (key: string) => any
   setError: (key: string, error: string) => void
   getError: (key: string) => string | undefined
 }

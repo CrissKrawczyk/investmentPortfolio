@@ -6,7 +6,7 @@ import pl.portfolio.domain.model.AccountGroup;
 import java.util.ArrayList;
 import java.util.List;
 
-public record GroupResponse(String name, Integer id, List<AccountInGroupResponse> accounts, List<GroupInGroupResponse> groups, Integer parentGroupId) {
+public record GroupResponse(String name, Integer id, List<AccountInGroupResponse> accounts, List<GroupInGroupResponse> groups, Integer parentGroupId, Integer valuePercentage) {
 
     static public GroupResponse forGroup(AccountGroup group) {
         List<Account> accounts = group.getAccounts();
@@ -30,7 +30,7 @@ public record GroupResponse(String name, Integer id, List<AccountInGroupResponse
         AccountGroup parentGroup = group.getGroup();
         Integer parentGroupId = parentGroup == null ? null : parentGroup.getId();
 
-        return new GroupResponse(group.getName(), group.getId(), accountsInGroup, groupsInGroup, parentGroupId);
+        return new GroupResponse(group.getName(), group.getId(), accountsInGroup, groupsInGroup, parentGroupId, group.getValuePercentage());
     }
 
     private record AccountInGroupResponse(String name, Integer valuePercentage, Integer id) {

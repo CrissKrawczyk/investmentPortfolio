@@ -5,8 +5,9 @@ import { useTranslation } from "react-i18next"
 import { PaymentElement } from "../molecules/PaymentElement/PaymentElement"
 
 export interface PaymentCalculationData {
-    data: PaymentTreeData,
-    paymentValue: string
+    data: PaymentTreeData
+    paymentValue: number
+    withReallocation: boolean
 }
 
 export const PaymentCalculationPage = () => {
@@ -17,7 +18,11 @@ export const PaymentCalculationPage = () => {
 
     useEffect(() => {
         if (data) {
-            setValue({ data: data, paymentValue: value?.paymentValue || "" })
+            setValue({ 
+                data: data, 
+                paymentValue: value?.paymentValue || 0,
+                withReallocation: value?.withReallocation || false 
+            })
         }
     }, [data])
 

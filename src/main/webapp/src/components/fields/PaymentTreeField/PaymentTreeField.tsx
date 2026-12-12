@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next"
 import { ParentTreeNode } from "./ParentTreeNode"
-import { TextField } from "../TextField"
 import { PaymentCalculationData } from "../../../forms/PaymentCalculationPage"
+import { BooleanField } from "../BooleanField"
+import { NumericField } from "../NumericField"
 
 export interface PaymentTreeData {
   type: ElementType
@@ -24,7 +25,13 @@ export const PaymentTreeField = ({ value, setValue }: PaymentTreeFieldProps) => 
 
   return (
     <div>
-      <TextField setValue={(v) => setValue({ ...value, paymentValue: v })} value={value.paymentValue} idn="paymentValue" type="text" params={undefined} />
+      <NumericField setValue={(v) => setValue({ ...value, paymentValue: v })}
+        value={value.paymentValue} idn="paymentValue" type="numeric" params={undefined} />
+      <BooleanField setValue={(v) => setValue({ ...value, withReallocation: v })}
+        value={value.withReallocation}
+        idn="withReallocation"
+        type="boolean"
+        params={undefined} />
       {t('portfolio')}
       <ParentTreeNode item={value.data} setValue={(v) => setValue({ ...value, data: v })} />
     </div>

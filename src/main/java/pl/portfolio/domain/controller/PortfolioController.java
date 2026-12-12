@@ -69,7 +69,7 @@ public class PortfolioController {
     @PostMapping
     @RequestMapping("/computePaymentDistribution")
     public ResponseEntity<PaymentDistribution> computePaymentDistribution(@RequestBody PaymentDistributionRequest request) {
-        PaymentDistribution data = new PaymentDistributionCalculator(request.data(), request.paymentValue()).compute();
+        PaymentDistribution data = new PaymentDistributionCalculator(request.data(), request.paymentValue(), request.withReallocation()).compute();
         return new ResponseEntity<>(data, HttpStatus.OK);
     }
 

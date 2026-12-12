@@ -12,7 +12,7 @@ export const Field = (props: FormFieldProps<any>) => {
   const { t } = useTranslation(formIdn)
   const idn = props.idn
   const value = getValue(idn)
-  const setValueHandler = (value: string) => setValue(idn, value)
+  const setValueHandler = (value: any) => setValue(idn, value)
   const error = getError(idn)
 
   let field

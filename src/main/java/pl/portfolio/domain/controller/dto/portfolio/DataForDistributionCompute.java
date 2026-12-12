@@ -28,4 +28,16 @@ public record DataForDistributionCompute(Integer id, String name, DistributionOb
         return new DataForDistributionCompute(id, group.getName(), DistributionObjectType.group, valuePercentage, items, 0);
     }
 
+    public boolean needsReallocation(double wantedParentValue, boolean isSell) {
+        boolean wantedValueIsBigger = getWantedValue(wantedParentValue) > value;
+        if (wantedValueIsBigger && !isSell) {
+            return true;
+        }
+        return !wantedValueIsBigger && isSell;
+    }
+
+    public double getWantedValue(double wantedParentValue) {
+        return wantedParentValue * percentageValue / 100;
+    }
+
 }
