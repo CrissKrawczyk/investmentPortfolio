@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 import pl.portfolio.domain.model.Account;
 import pl.portfolio.domain.model.Position;
 import pl.portfolio.domain.model.PositionKind;
-import pl.portfolio.domain.service.AccountKindService;
 import pl.portfolio.domain.service.AccountService;
 import pl.portfolio.domain.service.CurrencyService;
 
@@ -19,6 +18,7 @@ public class PositionRequest {
     private String kind;
     private Integer currency;
     private Integer accountId;
+    private Boolean noPartialTransactions;
 
     public Position toPosition(CurrencyService currencyService, AccountService accountService) {
         Position position = new Position();
@@ -32,6 +32,7 @@ public class PositionRequest {
         }
         Account account = accountService.getAccount(accountId);
         position.setAccount(account);
+        position.setNoPartialTransactions(noPartialTransactions);
         return position;
     }
 

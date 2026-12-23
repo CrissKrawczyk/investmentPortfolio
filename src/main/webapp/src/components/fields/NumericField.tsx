@@ -6,7 +6,8 @@ export interface NumericFieldParams {
 }
 
 const getNumericValue = (value: string, decimalDigits: number) => {
-  value = value.replace(/[^0-9,.]*/g, "")
+  value = value.replace(/[^0-9,.-]*/g, "")
+    .replace(/^.*-.*$/, s => "-" + s.replace(/-/g, ""))
     .replace(/,/g, ".")
   if (decimalDigits <= 0) {
     return value.replace(/\./g, "")

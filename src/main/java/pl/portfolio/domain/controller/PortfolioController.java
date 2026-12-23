@@ -13,6 +13,7 @@ import pl.portfolio.domain.controller.dto.portfolio.PaymentDistribution;
 import pl.portfolio.domain.controller.dto.portfolio.PaymentDistributionRequest;
 import pl.portfolio.domain.controller.dto.portfolio.PortfolioResponse;
 import pl.portfolio.domain.model.Portfolio;
+import pl.portfolio.domain.repository.PositionRepository;
 import pl.portfolio.domain.service.PortfolioService;
 
 import java.util.List;
@@ -24,6 +25,9 @@ public class PortfolioController {
 
     @Autowired
     PortfolioService portfolioService;
+
+    @Autowired
+    PositionRepository positionRepository;
 
     @PostMapping
     public ResponseEntity<ValidatedObject<Portfolio>> createTestPortfolio(@RequestBody Portfolio portfolio) {
@@ -69,7 +73,7 @@ public class PortfolioController {
     @PostMapping
     @RequestMapping("/computePaymentDistribution")
     public ResponseEntity<PaymentDistribution> computePaymentDistribution(@RequestBody PaymentDistributionRequest request) {
-        PaymentDistribution data = new PaymentDistributionCalculator(request.data(), request.paymentValue(), request.withReallocation()).compute();
+        PaymentDistribution data = new PaymentDistributionCalculator(positionRepository).compute(request.data(), request.paymentValue(), request.withReallocation());
         return new ResponseEntity<>(data, HttpStatus.OK);
     }
 

@@ -13,7 +13,8 @@ public record PositionResponse(
         List<TransactionInPosition> transactions,
         Integer valuePercentage,
         DictionaryListResponseElement kind,
-        DictionaryListResponseElement currency
+        DictionaryListResponseElement currency,
+        Boolean noPartialTransactions
 ) {
 
     static public PositionResponse fromPosition(Position position) {
@@ -31,7 +32,8 @@ public record PositionResponse(
                 transactionsInPosition,
                 position.getValuePercentage(),
                 DictionaryListResponseElement.enumToListElement(position.getKind(), "positionKind"),
-                DictionaryListResponseElement.objectToListElement(position.getCurrency())
+                DictionaryListResponseElement.objectToListElement(position.getCurrency()),
+                position.isNoPartialTransactions()
         );
     }
 

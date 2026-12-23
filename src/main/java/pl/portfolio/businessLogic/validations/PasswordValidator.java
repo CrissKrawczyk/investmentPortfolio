@@ -1,3 +1,4 @@
+
 package pl.portfolio.businessLogic.validations;
 
 import java.util.ArrayList;

@@ -8,10 +8,13 @@
       "label": "Nazwa pozycji"
     },
     "valuePercentage": {
-      "label": "Cześć konta [%]",
+      "label": "Część konta [%]",
       "error": {
         "outOfRange": "Wartość procentowa musi wynosić między 0 a 100"
       }
+    },
+    "noPartialTransactions": {
+      "label": "Brak transakcji cząstkowych"
     },
     "kind": {
       "label": "Rodzaj pozycji"

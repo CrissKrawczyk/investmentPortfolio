@@ -35,8 +35,8 @@ public class Position {
     @Column
     private PositionKind kind;
 
-    @Column
-    private Boolean noPartialTransactions;
+    @Column(nullable = false)
+    private boolean noPartialTransactions = false;
 
     @Column
     private Integer transactionValueBase;

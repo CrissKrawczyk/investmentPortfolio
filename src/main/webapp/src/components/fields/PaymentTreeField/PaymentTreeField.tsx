@@ -11,6 +11,7 @@ export interface PaymentTreeData {
   id: number
   value: number
   items: PaymentTreeData[]
+  minValue?: number
 }
 
 export type ElementType = 'group' | 'account' | 'position' | 'portfolio'

@@ -53,7 +53,8 @@ tasks.register('reactInstallModules', com.github.gradle.node.npm.task.NpmTask) {
 
 tasks.register('buildFrontend', com.github.gradle.node.npm.task.NpmTask) {
 	dependsOn reactInstallModules
-	args = ['run', 'build']
+	args = ['run', 'build', '--', '--mode', 'development']
+	environment = ['NODE_ENV': 'development']
 }
 
 tasks.register('copyFrontend', Copy) {

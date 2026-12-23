@@ -37,6 +37,7 @@ public class PositionService {
 
         actualPosition.setName(position.getName());
         actualPosition.setValuePercentage(position.getValuePercentage());
+        actualPosition.setNoPartialTransactions(position.isNoPartialTransactions());
 
         PositionValidations positionValidations = new PositionValidations(actualPosition);
         Map<String, String> errors = positionValidations.getPositionErrors();

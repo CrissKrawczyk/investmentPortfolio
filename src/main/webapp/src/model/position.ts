@@ -5,6 +5,7 @@ import { Transaction, TransactionFormData } from "./transaction"
 export interface PositionFormData extends DataType {
   name: string
   kind: string
+  noPartialTransactions: boolean
 }
 
 export interface AddPositionRequest {
@@ -19,6 +20,7 @@ export interface Position {
   kind: DictionaryElement
   transactions: Transaction[]
   currency: DictionaryElement
+  noPartialTransactions: boolean
 }
 
 export interface AddTransactionRequest {

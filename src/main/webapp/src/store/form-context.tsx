@@ -1,8 +1,20 @@
-import { PropsWithChildren, createContext, useContext, useState } from "react"
+import {
+  PropsWithChildren,
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+} from "react"
 import { useTranslation } from "react-i18next"
 import { Field } from "../components/fields/Fields"
 
-export type FieldType = "text" | "password" | "numeric" | "singleSelect" | "date" | "boolean"
+export type FieldType =
+  | "text"
+  | "password"
+  | "numeric"
+  | "singleSelect"
+  | "date"
+  | "boolean"
 
 export interface FieldProps<P, T> extends FormFieldProps<P> {
   setValue: (value: T) => void
@@ -43,6 +55,7 @@ interface FromContextProviderProps<
   formIdn: string
   object?: T
   formState: FormState
+  changeHandler?: (data: T) => void
 }
 
 interface Errors {
@@ -55,9 +68,10 @@ export const FromContextProvider = <T extends DataType>({
   cancelHandler,
   formIdn,
   object,
-  formState
+  formState,
+  changeHandler,
 }: FromContextProviderProps<T>) => {
-  const [data, setData] = useState<T>(object ?? {} as T)
+  const [data, setData] = useState<T>(object ?? ({} as T))
   const [errors, setErrors] = useState<Errors>({})
   const { t } = useTranslation(formIdn)
 
@@ -102,6 +116,16 @@ export const FromContextProvider = <T extends DataType>({
     }
   }
 
+  useEffect(() => {
+    changeHandler && changeHandler(data)
+  }, [data])
+
+  useEffect(() => {
+    if (object) {
+      setData(object)
+    }
+  }, [object])
+
   return (
     <FromContext.Provider
       value={{ data, setValue, getValue, setError, getError, formIdn }}
@@ -115,11 +139,9 @@ export const FromContextProvider = <T extends DataType>({
           {t("confirmFormButton." + formState)}
         </button>
       }
-      {cancelHandler &&
-        <button onClick={cancelHandler}>
-          {t("cancelFormButton")}
-        </button>
-      }
+      {cancelHandler && (
+        <button onClick={cancelHandler}>{t("cancelFormButton")}</button>
+      )}
     </FromContext.Provider>
   )
 }

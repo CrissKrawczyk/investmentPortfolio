@@ -6,6 +6,7 @@ import { FieldError } from "./FieldError"
 import { NumericField } from "./NumericField"
 import { SingleSelectField } from "./SingleSelectField"
 import { DateField } from "./DateField"
+import { BooleanField } from "./BooleanField"
 
 export const Field = (props: FormFieldProps<any>) => {
   const { formIdn, getValue, setValue, getError } = useFormContext()
@@ -31,6 +32,9 @@ export const Field = (props: FormFieldProps<any>) => {
       break
     case "date":
       field = <DateField value={value} setValue={setValueHandler} {...props} />
+      break
+    case "boolean":
+      field = <BooleanField value={value} setValue={setValueHandler} {...props} />
       break
   }
 
