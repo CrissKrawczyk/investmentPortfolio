@@ -18,7 +18,7 @@ public class PositionRequest {
     private String kind;
     private Integer currency;
     private Integer accountId;
-    private Boolean noPartialTransactions;
+    private Boolean noPartialTransactions = false;
 
     public Position toPosition(CurrencyService currencyService, AccountService accountService) {
         Position position = new Position();

@@ -1,9 +1,11 @@
 package pl.portfolio.businessLogic;
 
+import pl.portfolio.businessLogic.MaxAccountPaymentCalculator.MaxAccountPaymentCalculator;
 import pl.portfolio.businessLogic.possiblePositionValue.PossiblePositionValuesFactory;
 import pl.portfolio.domain.controller.dto.portfolio.DataForDistributionCompute;
 import pl.portfolio.domain.controller.dto.portfolio.DistributionObjectType;
 import pl.portfolio.domain.controller.dto.portfolio.PaymentDistribution;
+import pl.portfolio.domain.repository.AccountRepository;
 import pl.portfolio.domain.repository.PositionRepository;
 
 import java.util.ArrayList;
@@ -12,10 +14,12 @@ import java.util.List;
 public class PaymentDistributionCalculator {
     private boolean withReallocation;
     private final PositionRepository positionRepository;
+    private final AccountRepository accountRepository;
     private double portfolioPaymentRest;
 
-    public PaymentDistributionCalculator(PositionRepository positionRepository) {
+    public PaymentDistributionCalculator(PositionRepository positionRepository, AccountRepository accountRepository) {
         this.positionRepository = positionRepository;
+        this.accountRepository = accountRepository;
     }
 
     public PaymentDistribution compute(DataForDistributionCompute data, double paymentValue, boolean withReallocation) {
@@ -45,8 +49,8 @@ public class PaymentDistributionCalculator {
             if (!couldItemBeChanged(item, wantedParentValue, isSell)) {
                 continue;
             }
-            double wantedValue = paymentRest * item.percentageValue() / percantageRest;
-            double itemPayment = computeItemPayment(item, wantedValue);
+            double wantedPayment = paymentRest * item.percentageValue() / percantageRest;
+            double itemPayment = computeItemPayment(item, wantedPayment);
             itemPayment = isSell ? Math.max(itemPayment, portfolioPaymentRest) : Math.min(itemPayment, portfolioPaymentRest);
             PaymentDistribution computedItem = computeParent(item, itemPayment);
             double finalPayment = computedItem.value();
@@ -60,11 +64,13 @@ public class PaymentDistributionCalculator {
         return result;
     }
 
-    private double computeItemPayment(DataForDistributionCompute item, double wantedValue) {
+    private double computeItemPayment(DataForDistributionCompute item, double wantedPayment) {
         double itemValue = item.value();
-        double itemPayment = wantedValue - itemValue;
+        double itemPayment = wantedPayment - itemValue;
         if (item.type() == DistributionObjectType.position) {
-            return new PossiblePositionValuesFactory(positionRepository).getPossibleValue(wantedValue, item, portfolioPaymentRest);
+            return new PossiblePositionValuesFactory(positionRepository).getPossibleValue(wantedPayment, item, portfolioPaymentRest);
+        } else if (item.type() == DistributionObjectType.account) {
+            return new MaxAccountPaymentCalculator(accountRepository).calculateForWantedPayment(wantedPayment, item);
         }
         return itemPayment;
     }
@@ -80,15 +86,30 @@ public class PaymentDistributionCalculator {
     }
 
     private int compareDataForDistribution(DataForDistributionCompute d1, DataForDistributionCompute d2, double wantedParentValue, boolean isSell) {
-        boolean needReallocation1 = d1.needsReallocation(wantedParentValue, isSell);
-        boolean needReallocation2 = d2.needsReallocation(wantedParentValue, isSell);
-        int reallocationCompare = Boolean.compare(needReallocation1, needReallocation2);
+        int compareLimit = compareLimits(d1, d2);
+        if (compareLimit != 0) {
+            return compareLimit;
+        }
+        int reallocationCompare = compareReallocation(d1, d2, wantedParentValue, isSell);
         if (reallocationCompare != 0) {
             return reallocationCompare;
         }
         double minValue1 = d1.getMinTransactionValue(positionRepository);
         double minValue2 = d2.getMinTransactionValue(positionRepository);
         return Double.compare(minValue2, minValue1);
+    }
+
+    private int compareLimits(DataForDistributionCompute d1, DataForDistributionCompute d2) {
+        MaxAccountPaymentCalculator maxAccountPaymentCalculator = new MaxAccountPaymentCalculator(accountRepository);
+        boolean hasLimit1 = maxAccountPaymentCalculator.getLimit(d1).isPresent();
+        boolean hasLimit2 = maxAccountPaymentCalculator.getLimit(d2).isPresent();
+        return Boolean.compare(hasLimit1, hasLimit2);
+    }
+
+    private static int compareReallocation(DataForDistributionCompute d1, DataForDistributionCompute d2, double wantedParentValue, boolean isSell) {
+        boolean needReallocation1 = d1.needsReallocation(wantedParentValue, isSell);
+        boolean needReallocation2 = d2.needsReallocation(wantedParentValue, isSell);
+        return Boolean.compare(needReallocation1, needReallocation2);
     }
 
 }

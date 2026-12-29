@@ -22,8 +22,7 @@ public class AccountKind implements DictionaryObject {
     @Column
     private String idn;
 
-    @JoinColumn
-    @OneToMany
+    @OneToMany(mappedBy = "kind", orphanRemoval = true)
     private List<AccountKindYearlyLimit> limits;
 
     @Override

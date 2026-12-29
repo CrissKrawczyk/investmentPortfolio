@@ -1,15 +1,16 @@
 package pl.portfolio.domain.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import pl.portfolio.businessLogic.ObjectOwnerResolver;
 import pl.portfolio.businessLogic.validations.AccountValidations;
-import pl.portfolio.businessLogic.validations.PositionValidations;
-import pl.portfolio.businessLogic.validations.UserValidations;
 import pl.portfolio.businessLogic.validations.ValidatedObject;
-import pl.portfolio.domain.model.*;
+import pl.portfolio.domain.model.Account;
+import pl.portfolio.domain.model.AccountGroup;
+import pl.portfolio.domain.model.Portfolio;
+import pl.portfolio.domain.model.User;
 import pl.portfolio.domain.repository.AccountRepository;
+import pl.portfolio.domain.repository.CurrencyRepository;
 
 import java.util.List;
 import java.util.Map;
@@ -21,6 +22,9 @@ public class AccountService {
     private AccountRepository accountRepository;
 
     @Autowired
+    private CurrencyRepository currencyRepository;
+
+    @Autowired
     private PortfolioService portfolioService;
 
     @Autowired
@@ -29,6 +33,9 @@ public class AccountService {
     public ValidatedObject<Account> createAccount(Account account) {
         if (account.getGroup() == null && account.getPortfolio() == null) {
             account.setPortfolio(portfolioService.getCurrentUserPortfolio());
+        }
+        if (account.getCurrency() == null) {
+            account.setCurrency(currencyRepository.findByCode("PLN"));
         }
         AccountValidations accountValidations = new AccountValidations(account);
         Map<String, String> errors = accountValidations.getAccountErrors();
