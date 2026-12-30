@@ -39,11 +39,23 @@ export const NumericField = (props: NumericFieldProps) => {
     setValue(Number.parseFloat(value))
   }
 
+  let toShowValue = value.toString().replace("\.", ",")
+  if (!toShowValue) {
+    toShowValue = "0";
+  }
+  if (decimalDigits > 0 && !toShowValue.includes(",")) {
+    toShowValue += ",0"
+  }
+
   return (
     <FieldBase
-      value={value.toString().replace("\.", ",")}
+      value={toShowValue}
       onChange={v => valueChangeHandler(v.currentTarget.value)}
-      contentEditable={!props.readOnly}
+      slotProps={{
+        input: {
+          readOnly: props.readOnly,
+        },
+      }}
     />
   )
 }

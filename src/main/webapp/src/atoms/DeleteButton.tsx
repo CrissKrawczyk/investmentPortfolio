@@ -1,3 +1,5 @@
+import { Button } from "@mui/material"
+
 interface DeleteButtonProps {
   deleteHandler: () => void
   label: string
@@ -9,6 +11,6 @@ export const DeleteButton = (props: DeleteButtonProps) => {
   }
 
   return (
-    <button onClick={clickHandler}>{props.label}</button>
+    <Button variant="outlined" onClick={clickHandler}>{props.label}</Button>
   )
 }

@@ -26,14 +26,15 @@ export const PaymentTreeField = ({ value, setValue }: PaymentTreeFieldProps) => 
 
   return (
     <div>
+      <h3>{t("portfolioValue")}</h3>
       <NumericField setValue={(v) => setValue({ ...value, paymentValue: v })}
         value={value.paymentValue} idn="paymentValue" type="numeric" params={undefined} />
+      <h3>{t("allowReallocation")}</h3>
       <BooleanField setValue={(v) => setValue({ ...value, withReallocation: v })}
         value={value.withReallocation}
         idn="withReallocation"
         type="boolean"
         params={undefined} />
-      {t('portfolio')}
       <ParentTreeNode item={value.data} setValue={(v) => setValue({ ...value, data: v })} />
     </div>
   )

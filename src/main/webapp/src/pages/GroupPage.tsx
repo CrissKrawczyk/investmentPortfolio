@@ -5,6 +5,8 @@ import { DeleteButton } from "../atoms/DeleteButton"
 import { GroupForm } from "../forms/GroupForm"
 import { useState } from "react"
 import { GoBackButton } from "../atoms/GoBackButton"
+import { Button } from "@mui/material"
+import { GoToButton } from "../atoms/GoToButton/GoToButton"
 
 export const GroupPage = () => {
   const { groupId, portfolioId } = useParams()
@@ -50,7 +52,7 @@ export const GroupPage = () => {
     <GroupForm formState="edit" group={group} onConfirm={() => setEditMode(false)} /> :
     <>
       {valuePercentage && <h3>{t("percentageValue", { value: valuePercentage })}</h3>}
-      <button onClick={() => setEditMode(true)}>{t("edit")}</button>
+      <Button variant="outlined" onClick={() => setEditMode(true)}>{t("edit")}</Button>
     </>
 
   return (
@@ -59,20 +61,16 @@ export const GroupPage = () => {
       {groupElement}
       <div>{t("accounts")}</div>
       {accounts.map(account => (
-        <div onClick={() => moveToAccount(account.id)} key={`group-account-${account.id}`}>
-          {t("account")}
-          {account.name}
-        </div>
+        <GoToButton onClick={() => moveToAccount(account.id)} key={`account-${account.id}`}
+          caption={account.name} kind="account" />
       ))}
       <div>{t("groups")}</div>
       {groups.map(group => (
-        <div onClick={() => moveToGroup(group.id)} key={`group-account-${group.id}`}>
-          {t("group")}
-          {group.name}
-        </div>
+        <GoToButton onClick={() => moveToGroup(group.id)} key={`group-account-${group.id}`}
+          caption={group.name} kind="group" />
       ))}
-      <button onClick={moveToAccountCreation}>{t("addAccountButton")}</button>
-      <button onClick={moveToGroupCreation}>{t("addGroupButton")}</button>
+      <Button variant="outlined" onClick={moveToAccountCreation}>{t("addAccountButton")}</Button>
+      <Button variant="outlined" onClick={moveToGroupCreation}>{t("addGroupButton")}</Button>
       <DeleteButton deleteHandler={deleteGroupHandler} label={t("deleteGroup")} />
       <GoBackButton groupId={group.parentGroupId} />
     </div>

@@ -7,6 +7,7 @@ import { NewTransactionPanel } from "../molecules/NewTransactionPanel/NewTransac
 import { PositionForm } from "../forms/PositionForm"
 import { useState } from "react"
 import { GoBackButton } from "../atoms/GoBackButton"
+import { Button } from "@mui/material"
 
 export const PositionPage = () => {
   const { positionId } = useParams()
@@ -37,7 +38,7 @@ export const PositionPage = () => {
     <>
       <h3>{kindName}</h3>
       {valuePercentage && <h3>{t("percentageValue", { value: valuePercentage })}</h3>}
-      <button onClick={() => setEditMode(true)}>{t("edit")}</button>
+      <Button variant="outlined" onClick={() => setEditMode(true)}>{t("edit")}</Button>
     </>
 
   return (

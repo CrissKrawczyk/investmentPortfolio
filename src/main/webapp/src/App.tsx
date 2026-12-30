@@ -21,5 +21,8 @@ export const App = () => {
 
   const caption = user.forename + " " + user.surname
 
-  return <div>{t("welcome", { caption })}<PortfolioPage /></div>
+  return <div>
+    <h2>{t("welcome", { caption })}</h2>
+    <PortfolioPage />
+  </div>
 }

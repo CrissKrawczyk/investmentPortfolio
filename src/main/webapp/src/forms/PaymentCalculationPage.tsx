@@ -1,8 +1,10 @@
+import { Button } from "@mui/material"
 import { useEffect, useState } from "react"
 import { useGetDataToComputeDistributionQuery, useLazyComputePaymentDistributionQuery } from "../api/investment-portfolio-api"
 import { PaymentTreeData, PaymentTreeField } from "../components/fields/PaymentTreeField/PaymentTreeField"
 import { useTranslation } from "react-i18next"
 import { PaymentElement } from "../molecules/PaymentElement/PaymentElement"
+import { GoBackButton } from "../atoms/GoBackButton"
 
 export interface PaymentCalculationData {
     data: PaymentTreeData
@@ -18,10 +20,10 @@ export const PaymentCalculationPage = () => {
 
     useEffect(() => {
         if (data) {
-            setValue({ 
-                data: data, 
+            setValue({
+                data: data,
                 paymentValue: value?.paymentValue || 0,
-                withReallocation: value?.withReallocation || false 
+                withReallocation: value?.withReallocation || false
             })
         }
     }, [data])
@@ -31,13 +33,17 @@ export const PaymentCalculationPage = () => {
     }
 
     if (result.data) {
-        return <PaymentElement item={result.data} />
+        return <>
+            <PaymentElement item={result.data} />
+            <GoBackButton />
+        </>
     }
 
     return (
         <div>
             <PaymentTreeField value={value} setValue={setValue} />
-            <button onClick={() => value && triggerResult(value)}>{t("confirm")}</button>
+            <Button variant="contained" onClick={() => value && triggerResult(value)}>{t("confirm")}</Button>
+            <GoBackButton />
         </div>
     )
 }

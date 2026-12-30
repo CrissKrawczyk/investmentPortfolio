@@ -1,9 +1,11 @@
 import { useTranslation } from "react-i18next"
 import { useNavigate } from "react-router"
-import { useLoginMutation } from "./api/investment-portfolio-api"
-import { UserLoginData } from "./model/user"
-import { FromContextProvider } from "./store/form-context"
-import { useUserContext } from "./store/user-context"
+import { useLoginMutation } from "../api/investment-portfolio-api"
+import { UserLoginData } from "../model/user"
+import { FromContextProvider } from "../store/form-context"
+import { useUserContext } from "../store/user-context"
+import { Button } from "@mui/material"
+import styles from "./LoginPage.module.css"
 
 export const LoginPage = () => {
   const [login] = useLoginMutation()
@@ -21,7 +23,8 @@ export const LoginPage = () => {
   }
 
   return (
-    <div>
+    <div className={styles.container}>
+      <h1>{t("pageTitle")}</h1>
       <FromContextProvider<UserLoginData>
         formState="create"
         formIdn="LoginPage"
@@ -39,9 +42,9 @@ export const LoginPage = () => {
         ]}
         confirmHandler={loginHandler}
       ></FromContextProvider>
-      <button onClick={() => navigate("/register")}>
+      <Button variant="outlined" onClick={() => navigate("/register")}>
         {t("registerButton")}
-      </button>
+      </Button>
     </div>
   )
 }

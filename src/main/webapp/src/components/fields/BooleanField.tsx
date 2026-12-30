@@ -10,7 +10,7 @@ export const BooleanField = (props: BooleanFieldProps) => {
     <Checkbox
       checked={value}
       onChange={v => setValue(v.target.checked)}
-      contentEditable={!props.readOnly}
+      disabled={props.readOnly}
     />
   )
 }

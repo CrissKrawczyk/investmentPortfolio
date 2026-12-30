@@ -3,5 +3,9 @@
     "account": "Konto",
     "position": "Pozycja",
     "group": "Grupa",
-    "confirm": "Potwierdź"
+    "confirm": "Potwierdź",
+    "portfolioValue": "Wartość wpłaty/wypłaty",
+    "allowReallocation": "Zezwól na przenoszenie środków",
+    "currentValue": "Aktualna wartość",
+    "singleValue": "Wartość jednostkowa"
 }

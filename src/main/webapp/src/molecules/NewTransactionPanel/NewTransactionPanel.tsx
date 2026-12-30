@@ -3,6 +3,7 @@ import { Position } from "../../model/position"
 import { AddTransactionForm } from "../../forms/AddTransactionForm";
 import { useState } from "react";
 import { TransactionType } from "../../model/transaction";
+import { Button } from "@mui/material";
 
 interface NewTransactionPanelProps {
     position: Position;
@@ -15,8 +16,8 @@ export const NewTransactionPanel = (props: NewTransactionPanelProps) => {
 
 
     return <div>
-        <button disabled={formState !== undefined} onClick={() => setFormState('Purchase')}>{t('buy')}</button>
-        <button disabled={formState !== undefined} onClick={() => setFormState('Sale')}>{t('sell')}</button>
+        <Button variant="outlined" disabled={formState !== undefined} onClick={() => setFormState('Purchase')}>{t('buy')}</Button>
+        <Button variant="outlined" disabled={formState !== undefined} onClick={() => setFormState('Sale')}>{t('sell')}</Button>
         {formState && <AddTransactionForm positionId={id} onClose={() => setFormState(undefined)} type={formState} />}
     </div>
 }

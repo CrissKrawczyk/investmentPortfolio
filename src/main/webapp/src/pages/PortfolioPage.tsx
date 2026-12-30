@@ -4,6 +4,8 @@ import { useDeleteTestPortfolioMutation, useGetPortfolioDataQuery } from "../api
 import { DeleteButton } from "../atoms/DeleteButton"
 import { useState } from "react"
 import { PortfolioForm } from "../forms/PortfolioForm"
+import { Button } from "@mui/material"
+import { GoToButton } from "../atoms/GoToButton/GoToButton"
 
 export const PortfolioPage = () => {
   const { portfolioId } = useParams()
@@ -64,34 +66,29 @@ export const PortfolioPage = () => {
 
   const editElement = editMode ?
     <PortfolioForm formState="edit" portfolio={portfolio} onConfirm={() => setEditMode(false)} /> :
-    isTestPortfolio && <button onClick={() => setEditMode(true)}>{t("edit")}</button>
+    isTestPortfolio && <Button variant="outlined" onClick={() => setEditMode(true)}>{t("edit")}</Button>
 
   return (
     <div>
       <div>{portfolioInfo}</div>
       {editElement}
       {accounts.map(account => (
-        <div onClick={() => moveToAccount(account.id)} key={`account-${account.name}`}>
-          {t("account")}
-          {account.name}
-        </div>
+        <GoToButton onClick={() => moveToAccount(account.id)}
+          key={`account-${account.name}`} kind={"account"} caption={account.name} />
       ))}
       {groups.map(group => (
-        <div onClick={() => moveToGroup(group.id)} key={`group-${group.name}`}>
-          {t("group")}
-          {group.name}
-        </div>
+        <GoToButton onClick={() => moveToGroup(group.id)}
+          key={`group-${group.name}`} kind={"group"} caption={group.name} />
       ))}
-      <button onClick={moveToAccountCreation}>{t("addAccountButton")}</button>
-      <button onClick={moveToGroupCreation}>{t("addGroupButton")}</button>
-      <button onClick={moveToPaymentCalculationPage}>{t("calculatePayment")}</button>
+      <Button variant="outlined" onClick={moveToAccountCreation}>{t("addAccountButton")}</Button>
+      <Button variant="outlined" onClick={moveToGroupCreation}>{t("addGroupButton")}</Button>
+      <Button variant="outlined" onClick={moveToPaymentCalculationPage}>{t("calculatePayment")}</Button>
       <div>{t('otherPortfolios')}</div>
       {otherPortfolios.map(other => (
-        <div onClick={() => moveToPortfolio(other.id)} key={`portfolio-${other.id}`}>
-          {other.testPortfolio ? other.name : t('mainUserPortfolio')}
-        </div>
+        <GoToButton onClick={() => moveToPortfolio(other.id)} key={`portfolio-${other.id}`}
+          kind={"portfolio"} caption={other.testPortfolio ? other.name : t('mainUserPortfolio')} />
       ))}
-      <button onClick={moveToTestPortfolioCreation}>{t("createTestPortfolio")}</button>
+      <Button variant="outlined" onClick={moveToTestPortfolioCreation}>{t("createTestPortfolio")}</Button>
       {portfolio.testPortfolio && <DeleteButton deleteHandler={deletePortfolioHandler} label={t("deletePortfolio")} />}
     </div>
   )

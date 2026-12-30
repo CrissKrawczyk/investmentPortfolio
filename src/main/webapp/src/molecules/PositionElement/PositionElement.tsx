@@ -1,7 +1,7 @@
-import { useTranslation } from "react-i18next";
 import { Position } from "../../model/position"
 import { NewTransactionPanel } from "../NewTransactionPanel/NewTransactionPanel";
 import { useNavigate } from "react-router";
+import { GoToButton } from "../../atoms/GoToButton/GoToButton";
 
 interface PositionElementProps {
     position: Position;
@@ -9,7 +9,6 @@ interface PositionElementProps {
 
 export const PositionElement = (props: PositionElementProps) => {
     const { name, id } = props.position
-    const { t } = useTranslation("AccountPage")
     const navigate = useNavigate()
 
     const moveToPosition = (id: number) => {
@@ -17,7 +16,7 @@ export const PositionElement = (props: PositionElementProps) => {
     }
 
     return <div>
-        <span onClick={() => moveToPosition(id)}>{t("position")}{name}</span>
+        <GoToButton kind="position" caption={name} onClick={() => moveToPosition(id)} />
         <NewTransactionPanel position={props.position} />
     </div>
 }

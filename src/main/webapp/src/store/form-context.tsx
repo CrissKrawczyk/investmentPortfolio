@@ -7,6 +7,7 @@ import {
 } from "react"
 import { useTranslation } from "react-i18next"
 import { Field } from "../components/fields/Fields"
+import { Button } from "@mui/material"
 
 export type FieldType =
   | "text"
@@ -77,9 +78,12 @@ export const FromContextProvider = <T extends DataType>({
 
   const setValue = (key: keyof T, value: string) => {
     const old = data[key]
+    if (old === value) {
+      return
+    }
     data[key] = value as typeof old
-    setData({ ...data })
     delete errors[key as string]
+    setData({ ...data })
   }
 
   const getValue = (key: keyof T) => {
@@ -135,12 +139,12 @@ export const FromContextProvider = <T extends DataType>({
         <Field {...f} />
       ))}
       {
-        <button onClick={onConfirm}>
+        <Button variant="contained" onClick={onConfirm}>
           {t("confirmFormButton." + formState)}
-        </button>
+        </Button>
       }
       {cancelHandler && (
-        <button onClick={cancelHandler}>{t("cancelFormButton")}</button>
+        <Button variant="outlined" onClick={cancelHandler}>{t("cancelFormButton")}</Button>
       )}
     </FromContext.Provider>
   )

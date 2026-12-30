@@ -1,7 +1,8 @@
 import { useNavigate } from "react-router"
-import { useRegisterMutation } from "../api/investment-portfolio-api"
-import { User } from "../model/user"
-import { FromContextProvider } from "../store/form-context"
+import { useRegisterMutation } from "../../api/investment-portfolio-api"
+import { User } from "../../model/user"
+import { FromContextProvider } from "../../store/form-context"
+import styles from "./RegisterPage.module.css"
 
 export const RegisterPage = () => {
   const [register] = useRegisterMutation()
@@ -17,7 +18,7 @@ export const RegisterPage = () => {
   }
 
   return (
-    <div>
+    <div className={styles.container}>
       <FromContextProvider<User>
         formIdn="RegisterPage"
         formState="create"

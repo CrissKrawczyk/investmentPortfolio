@@ -1,0 +1,13 @@
+.container {
+    display: flex;
+    place-items: center;
+    margin: .5rem;
+    gap: .25rem;
+}
+
+.caption {
+    display: flex;
+    place-items: center;
+    cursor: pointer;
+    font-weight: bold;
+}

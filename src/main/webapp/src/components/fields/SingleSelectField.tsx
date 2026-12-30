@@ -18,6 +18,7 @@ export const SingleSelectField = (props: SingleSelectFieldProps) => {
 
   return (
     <Select
+      style={{ minWidth: "190px" }}
       value={value}
       readOnly={props.readOnly}
       onChange={v => valueChangeHandler(v.target.value.toString())}

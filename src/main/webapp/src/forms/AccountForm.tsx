@@ -82,8 +82,8 @@ export const AccountForm = ({ formState, account, onConfirm }: AccountFormProps)
         dictIdn: "currency"
       },
     },)
-  } else if (accountFormData.currency || accountFormData.valuePercentage !== "0") {
-    setAccountFormData({ ...accountFormData, currency: "", valuePercentage: "0" })
+  } else if (accountFormData.currency || accountFormData.valuePercentage) {
+    setAccountFormData({ ...accountFormData, currency: "", valuePercentage: "" })
   }
 
   return (

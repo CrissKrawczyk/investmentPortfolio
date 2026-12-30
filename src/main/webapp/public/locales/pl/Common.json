@@ -2,5 +2,11 @@
   "fields": {
     "required": "Pole jest wymagane"
   },
-  "goBackButton": "Wróć"
+  "goBackButton": "Wróć",
+  "documentType": {
+    "account": "Konto",
+    "group": "Grupa",
+    "portfolio": "Portfel",
+    "position": "Pozycja"
+  }
 }

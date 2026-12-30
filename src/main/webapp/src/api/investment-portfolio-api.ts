@@ -91,7 +91,7 @@ export const investmentPortfolioApi = createApi({
         url: `api/portfolio/dataToComputeDistribution`,
         method: "GET",
       }),
-      providesTags: ["portfolio"],
+      keepUnusedDataFor: 0,
     }),
     computePaymentDistribution: build.query<PaymentDistribution, PaymentCalculationData>({
       query: data => ({
@@ -99,6 +99,7 @@ export const investmentPortfolioApi = createApi({
         method: "POST",
         body: data
       }),
+      keepUnusedDataFor: 0,
     }),
     getDictionaryList: build.query<GetDictionaryListResponse, string>({
       query: dictIdn => ({
